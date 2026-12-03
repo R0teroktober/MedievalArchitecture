@@ -1,0 +1,322 @@
+{
+  "enabled": true,
+  "code": "arch4x2",
+  "maxStackSize": 64,
+  "blockmaterial": "Stone",
+  "resistance": 4,
+  "renderPass": "OpaqueNoCull",
+  "facecullmode": "nevercull",
+  "lightabsorption": 0,
+  "sideopaque": {"all": false},
+  "sideao": {"all": true},
+  "sidesolidByType": {"*": {"all": false, "up": true, "west": false, "east": false}},
+  "class": "BlockMultiblockArchway",
+  "entityClass": "BlockEntityConstructable",
+  "variantgroups": [{"code": "side", "loadFromProperties": "abstract/horizontalorientation"}],
+  "attributes": {
+    "handbook": {
+      "groupBy": ["arch4x2-*"],
+      "excludeByType": {"west": true, "east": true, "south": true},
+      "extraSections": [
+        {"title": "confession:archway-build-help-title", "text": "confession:archway-build-help-text"},
+        {"title": "confession:archway-addglass-help-title", "text": "confession:archway-addglass-help-text"},
+        {"title": "confession:archway-addwood-help-title", "text": "confession:archway-addwood-help-text"},
+        {"title": "confession:archway-vault-help-title", "text": "confession:archway-vault-help-text"}
+      ]
+    },
+    "vaultsEnabled": false,
+    // Code from Dana, Heraldy Core - heraldryworkbench.json
+    "valuesByMultiblockOffset": {
+      "collisionSelectionBoxesByType": {
+        "*-north": {
+          // Lower left part
+          "0,1,0": [
+            {"x1": 0, "y1": 0, "z1": 0, "x2": 0.125, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5, "z1": 0, "x2": 0.1875, "y2": 0.5625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5625, "z1": 0, "x2": 0.25, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 0.375, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Lower middle left part (opening)
+          "-1,1,0": [],
+          // Lower middle right part (opening)
+          "-2,1,0": [],
+          // Lower right part
+          "-3,1,0": [
+            {"x1": 0.875, "y1": 0, "z1": 0, "x2": 1, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.8125, "y1": 0.5, "z1": 0, "x2": 1, "y2": 0.5625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.75, "y1": 0.5625, "z1": 0, "x2": 1, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.625, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper middle left part
+          "-1,0,0": [
+            {"x1": 0, "y1": 0.5625, "z1": 0, "x2": 0.125, "y2": 0.625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.625, "z1": 0, "x2": 0.25, "y2": 0.6875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.6875, "z1": 0, "x2": 0.375, "y2": 0.75, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.75, "z1": 0, "x2": 0.625, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper middle right part
+          "-2,0,0": [
+            {"x1": 0.875, "y1": 0.5625, "z1": 0, "x2": 1, "y2": 0.625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.75, "y1": 0.625, "z1": 0, "x2": 1, "y2": 0.6875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.625, "y1": 0.6875, "z1": 0, "x2": 1, "y2": 0.75, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.375, "y1": 0.75, "z1": 0, "x2": 1, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper right part
+          "-3,0,0": [
+            {"x1": 0.5625, "y1": 0, "z1": 0, "x2": 1, "y2": 0.0625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.5, "y1": 0.0625, "z1": 0, "x2": 1, "y2": 0.125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.4375, "y1": 0.125, "z1": 0, "x2": 1, "y2": 0.1875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.375, "y1": 0.1875, "z1": 0, "x2": 1, "y2": 0.25, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.3125, "y1": 0.25, "z1": 0, "x2": 1, "y2": 0.3125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.25, "y1": 0.3125, "z1": 0, "x2": 1, "y2": 0.375, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.1875, "y1": 0.375, "z1": 0, "x2": 1, "y2": 0.4375, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.125, "y1": 0.4375, "z1": 0, "x2": 1, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ]
+        },
+        "*-east": {
+          // Lower left part
+          "0,1,0": [
+            {"x1": 0, "y1": 0, "z1": 0, "x2": 0.125, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5, "z1": 0, "x2": 0.1875, "y2": 0.5625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5625, "z1": 0, "x2": 0.25, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 0.375, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Lower middle left part (opening)
+          "0,1,-1": [],
+          // Lower middle right part (opening)
+          "0,1,-2": [],
+          // Lower right part
+          "0,1,-3": [
+            {"x1": 0.875, "y1": 0, "z1": 0, "x2": 1, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.8125, "y1": 0.5, "z1": 0, "x2": 1, "y2": 0.5625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.75, "y1": 0.5625, "z1": 0, "x2": 1, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.625, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper middle left part
+          "0,0,-1": [
+            {"x1": 0, "y1": 0.5625, "z1": 0, "x2": 0.125, "y2": 0.625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.625, "z1": 0, "x2": 0.25, "y2": 0.6875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.6875, "z1": 0, "x2": 0.375, "y2": 0.75, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.75, "z1": 0, "x2": 0.625, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper middle right part
+          "0,0,-2": [
+            {"x1": 0.875, "y1": 0.5625, "z1": 0, "x2": 1, "y2": 0.625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.75, "y1": 0.625, "z1": 0, "x2": 1, "y2": 0.6875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.625, "y1": 0.6875, "z1": 0, "x2": 1, "y2": 0.75, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.375, "y1": 0.75, "z1": 0, "x2": 1, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper right part
+          "0,0,-3": [
+            {"x1": 0.5625, "y1": 0, "z1": 0, "x2": 1, "y2": 0.0625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.5, "y1": 0.0625, "z1": 0, "x2": 1, "y2": 0.125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.4375, "y1": 0.125, "z1": 0, "x2": 1, "y2": 0.1875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.375, "y1": 0.1875, "z1": 0, "x2": 1, "y2": 0.25, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.3125, "y1": 0.25, "z1": 0, "x2": 1, "y2": 0.3125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.25, "y1": 0.3125, "z1": 0, "x2": 1, "y2": 0.375, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.1875, "y1": 0.375, "z1": 0, "x2": 1, "y2": 0.4375, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.125, "y1": 0.4375, "z1": 0, "x2": 1, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ]
+        },
+        "*-south": {
+          // Lower left part
+          "0,1,0": [
+            {"x1": 0, "y1": 0, "z1": 0, "x2": 0.125, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5, "z1": 0, "x2": 0.1875, "y2": 0.5625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5625, "z1": 0, "x2": 0.25, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 0.375, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Lower middle left part (opening)
+          "1,1,0": [],
+          // Lower middle right part (opening)
+          "2,1,0": [],
+          // Lower right part
+          "3,1,0": [
+            {"x1": 0.875, "y1": 0, "z1": 0, "x2": 1, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.8125, "y1": 0.5, "z1": 0, "x2": 1, "y2": 0.5625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.75, "y1": 0.5625, "z1": 0, "x2": 1, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.625, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper middle left part
+          "1,0,0": [
+            {"x1": 0, "y1": 0.5625, "z1": 0, "x2": 0.125, "y2": 0.625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.625, "z1": 0, "x2": 0.25, "y2": 0.6875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.6875, "z1": 0, "x2": 0.375, "y2": 0.75, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.75, "z1": 0, "x2": 0.625, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper middle right part
+          "2,0,0": [
+            {"x1": 0.875, "y1": 0.5625, "z1": 0, "x2": 1, "y2": 0.625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.75, "y1": 0.625, "z1": 0, "x2": 1, "y2": 0.6875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.625, "y1": 0.6875, "z1": 0, "x2": 1, "y2": 0.75, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.375, "y1": 0.75, "z1": 0, "x2": 1, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper right part
+          "3,0,0": [
+            {"x1": 0.5625, "y1": 0, "z1": 0, "x2": 1, "y2": 0.0625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.5, "y1": 0.0625, "z1": 0, "x2": 1, "y2": 0.125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.4375, "y1": 0.125, "z1": 0, "x2": 1, "y2": 0.1875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.375, "y1": 0.1875, "z1": 0, "x2": 1, "y2": 0.25, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.3125, "y1": 0.25, "z1": 0, "x2": 1, "y2": 0.3125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.25, "y1": 0.3125, "z1": 0, "x2": 1, "y2": 0.375, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.1875, "y1": 0.375, "z1": 0, "x2": 1, "y2": 0.4375, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.125, "y1": 0.4375, "z1": 0, "x2": 1, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ]
+        },
+        "*-west": {
+          // Lower left part
+          "0,1,0": [
+            {"x1": 0, "y1": 0, "z1": 0, "x2": 0.125, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5, "z1": 0, "x2": 0.1875, "y2": 0.5625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5625, "z1": 0, "x2": 0.25, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 0.375, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Lower middle left part (opening)
+          "0,1,1": [],
+          // Lower middle right part (opening)
+          "0,1,2": [],
+          // Lower right part
+          "0,1,3": [
+            {"x1": 0.875, "y1": 0, "z1": 0, "x2": 1, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.8125, "y1": 0.5, "z1": 0, "x2": 1, "y2": 0.5625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.75, "y1": 0.5625, "z1": 0, "x2": 1, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.625, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper middle left part
+          "0,0,1": [
+            {"x1": 0, "y1": 0.5625, "z1": 0, "x2": 0.125, "y2": 0.625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.625, "z1": 0, "x2": 0.25, "y2": 0.6875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.6875, "z1": 0, "x2": 0.375, "y2": 0.75, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.75, "z1": 0, "x2": 0.625, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper middle right part
+          "0,0,2": [
+            {"x1": 0.875, "y1": 0.5625, "z1": 0, "x2": 1, "y2": 0.625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.75, "y1": 0.625, "z1": 0, "x2": 1, "y2": 0.6875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.625, "y1": 0.6875, "z1": 0, "x2": 1, "y2": 0.75, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.375, "y1": 0.75, "z1": 0, "x2": 1, "y2": 0.8125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.8125, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ],
+          // Upper right part
+          "0,0,3": [
+            {"x1": 0.5625, "y1": 0, "z1": 0, "x2": 1, "y2": 0.0625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.5, "y1": 0.0625, "z1": 0, "x2": 1, "y2": 0.125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.4375, "y1": 0.125, "z1": 0, "x2": 1, "y2": 0.1875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.375, "y1": 0.1875, "z1": 0, "x2": 1, "y2": 0.25, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.3125, "y1": 0.25, "z1": 0, "x2": 1, "y2": 0.3125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.25, "y1": 0.3125, "z1": 0, "x2": 1, "y2": 0.375, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.1875, "y1": 0.375, "z1": 0, "x2": 1, "y2": 0.4375, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0.125, "y1": 0.4375, "z1": 0, "x2": 1, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+            {"x1": 0, "y1": 0.5, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+          ]
+        }
+      }
+    }
+  },
+  "entityBehaviors": [
+    {"name": "AttributeRenderingLibrary.ShapeTexturesFromAttributes"},
+    {"name": "ArchwayVault", "properties": {"profile": "arch-h-b", "canHideRim": true}}
+  ],
+  "behaviors": [
+    {
+      "name": "LargeMultiblock",
+      "propertiesByType": {
+        "*-east": {"sizex": 1, "sizey": 2, "sizez": 4, "cposition": {"x": 0, "y": 1, "z": 0}},
+        "*-west": {"sizex": 1, "sizey": 2, "sizez": 4, "cposition": {"x": 0, "y": 1, "z": 3}},
+        "*-south": {"sizex": 4, "sizey": 2, "sizez": 1, "cposition": {"x": 3, "y": 1, "z": 0}},
+        "*-north": {"sizex": 4, "sizey": 2, "sizez": 1, "cposition": {"x": 0, "y": 1, "z": 0}}
+      }
+    },
+    {
+      "name": "BlockBehaviorArchway",
+      "properties": {"blockCodeWithGlass": "confession:arch4x2_window", "glassSize": 8, "blockCodeWithLintel": "confession:arch4x2_wood", "lintelSize": 8}
+    },
+    {"name": "AttributeRenderingLibrary.HorizontalOrientable", "properties": {"dropBlockFace": "north"}},
+    {
+      "name": "AttributeRenderingLibrary.BlockShapeTexturesFromAttributes",
+      "properties": {
+        "name": {
+          "@fill-(rock|cobblestone|stonebricks|rockpolished|drystone|plaster|daub|claybricks|brickcourse|rammed|mudbrick)-.*::rock-*": [["confession:archway-name-huge", "game:block-{fill}", "rock-{rock}"]],
+          "fill-*::rock-*": [["confession:archway-name-huge", "confession:archwayfill-{fill}", "rock-{rock}"]],
+          "*": ["confession:block-debug-noname"]
+        },
+        "description": {
+          "@fill-(rock|cobblestone|stonebricks|rockpolished|drystone|plaster|daub|claybricks|brickcourse|rammed|mudbrick)-.*::rock-*": [
+            "confession:block-arch_small-description6",
+            "game:block-{fill}",
+            "confession:block-linebreak",
+            "confession:block-arch_small-description1",
+            "rock-{rock}",
+            "confession:block-arch_small-description2",
+            "confession:{style}",
+            "confession:block-arch_small-description3"
+          ],
+          "fill-*::rock-*": [
+            "confession:block-arch_small-description6",
+            "confession:archwayfill-{fill}",
+            "confession:block-linebreak",
+            "confession:block-arch_small-description1",
+            "rock-{rock}",
+            "confession:block-arch_small-description2",
+            "confession:{style}",
+            "confession:block-arch_small-description3"
+          ],
+          "*": ["confession:block-debug-nodescription"]
+        },
+        "textures": {
+          "fill-*::rock-*": {
+            "material": {"base": "confession:block/archway/fill/{fill}"},
+            "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]},
+            "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
+          }
+        },
+        "shape": {"style-b": {"base": "confession:block/stone/arch-h-b", "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}},
+        "shapeIgnoreElementsCombine": {
+          "@rimhidden-(front|both)": ["originRimStonesSouth", "originPlasterSouth"],
+          "@rimhidden-(back|both)": ["originRimStonesNorth", "originPlasterNorth"]
+        }
+      }
+    }
+  ],
+  "textures": {
+    "material": {"base": "game:block/transparent"},
+    "rim": {"base": "game:block/transparent"},
+    "plaster": {"base": "game:block/transparent"},
+    "glass-ls": {"base": "game:block/transparent"},
+    "glass-us": {"base": "game:block/transparent"},
+    "glass-um": {"base": "game:block/transparent"},
+    "glass-lm": {"base": "game:block/transparent"},
+    "glass-inside": {"base": "game:block/transparent"},
+    "putty": {"base": "game:block/transparent"},
+    "frame": {"base": "game:block/transparent"},
+    "black": {"base": "game:block/transparent"},
+    "lintel": {"base": "game:block/transparent"}
+  },
+  "shape": {"base": "game:block/basic/invisible"},
+  "heldTpIdleAnimation": "holdbothhandslarge",
+  "heldTpUseAnimation": "twohandplaceblock",
+  "guiTransform": {"rotation": {"x": 0, "y": 0, "z": 0}, "origin": {"x": 2.0, "y": 0, "z": 0.5}, "scale": 0.34},
+  "fpHandTransform": {"translation": {"x": -1.5, "y": -1.15, "z": 0.5}, "rotation": {"x": 4, "y": 40, "z": -2}, "scale": 1.57},
+  "tpHandTransform": {"translation": {"x": -0.03, "y": -0.7099, "z": -0.7}, "rotation": {"x": 106, "y": -6, "z": -79}, "origin": {"x": 0, "y": 0.9, "z": 1.4}, "scale": 0.61},
+  "collisionSelectionBoxes": [
+    {"x1": 0, "y1": 0, "z1": 0, "x2": 0.4375, "y2": 0.0625, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+    {"x1": 0, "y1": 0.0625, "z1": 0, "x2": 0.5, "y2": 0.125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+    {"x1": 0, "y1": 0.125, "z1": 0, "x2": 0.5625, "y2": 0.1875, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+    {"x1": 0, "y1": 0.1875, "z1": 0, "x2": 0.625, "y2": 0.25, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+    {"x1": 0, "y1": 0.25, "z1": 0, "x2": 0.6875, "y2": 0.3125, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+    {"x1": 0, "y1": 0.3125, "z1": 0, "x2": 0.75, "y2": 0.375, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+    {"x1": 0, "y1": 0.375, "z1": 0, "x2": 0.8125, "y2": 0.4375, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+    {"x1": 0, "y1": 0.4375, "z1": 0, "x2": 0.875, "y2": 0.5, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}},
+    {"x1": 0, "y1": 0.5, "z1": 0, "x2": 1, "y2": 1, "z2": 1, "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}
+  ]
+}

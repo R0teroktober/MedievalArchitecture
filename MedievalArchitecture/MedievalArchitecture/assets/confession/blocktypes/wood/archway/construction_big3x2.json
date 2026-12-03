@@ -20,7 +20,8 @@
         {"title": "confession:archway-build-help-title", "text": "confession:archway-build-help-text"},
         {"title": "confession:construction-drop-help-title", "text": "confession:construction-drop-help-text"},
         {"title": "confession:archway-addglass-help-title", "text": "confession:archway-addglass-help-text"},
-        {"title": "confession:archway-addgate-help-title", "text": "confession:archway-addgate-help-text"}
+        {"title": "confession:archway-addgate-help-title", "text": "confession:archway-addgate-help-text"},
+        {"title": "confession:archway-vault-help-title", "text": "confession:archway-vault-help-text"}
       ]
     }
   },

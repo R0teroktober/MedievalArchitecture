@@ -16,6 +16,7 @@ namespace MedievalArchitecture
     /// boards (registry "woods") -> door lintel (block "blockCodeWithLintel"), glass pane or window -> window (block "blockCodeWithGlass").
     /// Archways left unfinished by older versions (originblock "none") can be finished with a fill block (registry "fills").
     /// Blocks whose textures do not know "fill" yet (tiny windows, until V7) are finished the old way: the held block sets "originblock".
+    /// Vaults (F15): "rimhidden" is removed from dropped and picked archways (see GetDrops).
     /// </summary>
     public class BlockBehaviorArchway(Block block) : BlockBehavior(block), IInteractable
     {
@@ -368,6 +369,62 @@ namespace MedievalArchitecture
         private static void PlaySound(IWorldAccessor world, AssetLocation sound, BlockPos pos, IPlayer player)
         {
             if (world.Side == EnumAppSide.Client) world.PlaySoundAt(sound, pos, 0.5, player);
+        }
+
+        /// <summary>
+        /// Vaults (F15): an archway with hidden rim stones carries "rimhidden". ARL copies all attributes into the dropped item,
+        /// which would then show no rim stones and not stack with other archways. This behavior comes before ARL in "behaviors",
+        /// lets ARL create the item as before and only removes "rimhidden" from it. Archways without "rimhidden" are left to ARL.
+        /// </summary>
+        public override ItemStack[]? GetDrops(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, ref float dropQuantityMultiplier, ref EnumHandling handling)
+        {
+            BlockBehaviorShapeTexturesFromAttributes? arlBehavior = GetArlBehaviorIfRimHidden(world, pos);
+            if (arlBehavior == null) return base.GetDrops(world, pos, byPlayer, ref dropQuantityMultiplier, ref handling);
+
+            EnumHandling arlHandling = EnumHandling.PassThrough;
+            ItemStack[]? stacks = arlBehavior.GetDrops(world, pos, byPlayer, ref dropQuantityMultiplier, ref arlHandling);
+            if (arlHandling == EnumHandling.PassThrough) return base.GetDrops(world, pos, byPlayer, ref dropQuantityMultiplier, ref handling);
+
+            if (stacks != null)
+            {
+                foreach (ItemStack? stack in stacks) RemoveRimHidden(stack);
+            }
+            // ARL must not run a second time, the archway would drop twice
+            handling = EnumHandling.PreventSubsequent;
+            return stacks;
+        }
+
+        /// <summary>Vaults (F15): middle click in creative mode, same as GetDrops.</summary>
+        public override ItemStack? OnPickBlock(IWorldAccessor world, BlockPos pos, ref EnumHandling handling)
+        {
+            BlockBehaviorShapeTexturesFromAttributes? arlBehavior = GetArlBehaviorIfRimHidden(world, pos);
+            if (arlBehavior == null) return base.OnPickBlock(world, pos, ref handling);
+
+            EnumHandling arlHandling = EnumHandling.PassThrough;
+            ItemStack? stack = arlBehavior.OnPickBlock(world, pos, ref arlHandling);
+            if (arlHandling == EnumHandling.PassThrough || stack == null) return base.OnPickBlock(world, pos, ref handling);
+
+            RemoveRimHidden(stack);
+            handling = EnumHandling.PreventSubsequent;
+            return stack;
+        }
+
+        /// <summary>The ARL behavior of this block if the archway at pos has hidden rim stones, otherwise null.</summary>
+        private BlockBehaviorShapeTexturesFromAttributes? GetArlBehaviorIfRimHidden(IWorldAccessor world, BlockPos pos)
+        {
+            Variants? variants = world.BlockAccessor.GetBlockEntity(pos)?.GetBehavior<BlockEntityBehaviorShapeTexturesFromAttributes>()?.Variants;
+            if (variants == null || !variants.ContainsKey(BEBehaviorArchwayVault.RimHiddenAttribute)) return null;
+            return block.GetBehavior<BlockBehaviorShapeTexturesFromAttributes>();
+        }
+
+        /// <summary>Removes "rimhidden" from an item. Works on the item only, the placed archway keeps it.</summary>
+        private static void RemoveRimHidden(ItemStack? stack)
+        {
+            if (stack == null) return;
+            Variants variants = Variants.FromStack(stack);
+            if (!variants.ContainsKey(BEBehaviorArchwayVault.RimHiddenAttribute)) return;
+            variants.RemoveKeys(BEBehaviorArchwayVault.RimHiddenAttribute);
+            variants.ToStack(stack);
         }
 
         public override WorldInteraction[] GetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer, ref EnumHandling handling)

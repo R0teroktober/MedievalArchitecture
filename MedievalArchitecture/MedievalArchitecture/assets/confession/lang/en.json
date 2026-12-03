@@ -3,7 +3,7 @@
   // version 1.0.1
   // handbook
   "confession:handbook-introduction-ma-title": "Medieval Architecture Mod",
-  "confession:handbook-introduction-ma-text": "Medieval Architecture adds archways, tiny windows, windowsills, leaded glass windows, gates, portcullises, drawbridges, big trapdoors and braziers. Most stone constructions are built step by step in the world: the material of each step decides how the result looks. The interaction help shows what to add next as soon as you hold a matching item.<br><br><strong>Archways</strong><br>Craft a construction frame and place it. Then add with <hk>ctrl</hk> + <hk>rightmouse</hk>: loose <a href=\"handbook://item-stone-granite\">stones</a> for the rim, <a href=\"handbook://item-mortar\">mortar</a> and finally a fill block, e.g. rock, cobblestone, stone bricks, polished rock, dry stone, plaster, wattle and daub, bricks, rammed earth or mud bricks. Rim and fill can be different materials, also from other mods. A finished archway can get a glass pane (window) or boards (door lintel for a door).<br><br><strong>Tiny windows and windowsills</strong><br>The recipe decides the rim stones. Place the block and finish it with a fill block, the same way as an archway. Tiny windows can get a glass pane afterwards.<br><br><strong>Gates, drawbridges and trapdoors</strong><br>They open and close like a vanilla door. While sneaking, every part can be reinforced with a <a href=\"handbook://item-plumbandsquare\">plumb and square</a> or locked with a padlock. All trapdoors and the small gate seal rooms, so a cellar closed with a trapdoor gets the cellar bonus. Gates and raised drawbridges hold back water.<br><br><strong>Brazier</strong><br>Assemble 4 <a href=\"handbook://item-confession:brazierpart\">brazier parts</a> and a metal hoop, place the empty brazier, add 3 pieces of firewood and light it. It burns much longer than a firepit.",
+  "confession:handbook-introduction-ma-text": "Medieval Architecture adds archways, tiny windows, windowsills, leaded glass windows, gates, portcullises, drawbridges, big trapdoors and braziers. Most stone constructions are built step by step in the world: the material of each step decides how the result looks. The interaction help shows what to add next as soon as you hold a matching item.<br><br><strong>Archways</strong><br>Craft a construction frame and place it. Then add with <hk>ctrl</hk> + <hk>rightmouse</hk>: loose <a href=\"handbook://item-stone-granite\">stones</a> for the rim, <a href=\"handbook://item-mortar\">mortar</a> and finally a fill block, e.g. rock, cobblestone, stone bricks, polished rock, dry stone, plaster, wattle and daub, bricks, rammed earth or mud bricks. Rim and fill can be different materials, also from other mods. A finished archway can get a glass pane (window) or boards (door lintel for a door).<br><br><strong>Tiny windows and windowsills</strong><br>The recipe decides the rim stones. Place the block and finish it with a fill block, the same way as an archway. Tiny windows can get a glass pane afterwards.<br><br><strong>Gates, drawbridges and trapdoors</strong><br>They open and close like a vanilla door. While sneaking, every part can be reinforced with a <a href=\"handbook://item-plumbandsquare\">plumb and square</a> or locked with a padlock. All trapdoors and the small gate seal rooms, so a cellar closed with a trapdoor gets the cellar bonus. Gates and raised drawbridges hold back water.<br><br><strong>Brazier</strong><br>Assemble 4 <a href=\"handbook://item-confession:brazierpart\">brazier parts</a> and a metal hoop, place the empty brazier, add 3 pieces of firewood and light it. It burns much longer than a firepit.<br><br><strong>Barrel vaults</strong><br>Place finished archways of the same kind directly behind each other, all facing the same way: the rim stones between them disappear and the row becomes one barrel vault. This works with the small archway (shape B), the medium archway (shape B), the big archway (shape B) and the huge archway (shape B). An archway facing the other way keeps its rim stones, which gives a visible transverse arch. Needs the setting 'Enable vaulted ceilings'.",
 
   // header
   "game:tabname-confession": "Medieval Architecture",
@@ -74,6 +74,7 @@
   "confession:block-construction_small-name1": "Small Archway frame ",
   "confession:block-construction_medium-name1": "Medium Archway frame ",
   "confession:block-construction_big-name1": "Big Archway frame ",
+  "confession:block-construction_huge-name1": "Huge Archway frame ",
   "confession:block-construction_small-name2": "/3",
   "confession:0": "0",
   "confession:1": "1",
@@ -118,12 +119,15 @@
   "confession:archway-name-small": "Small archway ({0})",
   "confession:archway-name-medium": "Medium archway ({0})",
   "confession:archway-name-big": "Big archway ({0})",
+  "confession:archway-name-huge": "Huge archway ({0})",
   "confession:archway-name-small-lintel": "Small archway with door lintel ({0})",
   "confession:archway-name-medium-lintel": "Medium archway with door lintel ({0})",
   "confession:archway-name-big-lintel": "Big archway with door lintel ({0})",
+  "confession:archway-name-huge-lintel": "Huge archway with door lintel ({0})",
   "confession:archway-name-small-window": "Small archway with window ({0})",
   "confession:archway-name-medium-window": "Medium archway with window ({0})",
   "confession:archway-name-big-window": "Big archway with window ({0})",
+  "confession:archway-name-huge-window": "Huge archway with window ({0})",
   // tiny windows: all sizes share one name, so the handbook lists them next to each other
   "confession:archway-name-tiny": "Tiny window ({0})",
   "confession:archway-name-tiny-window": "Tiny window with glass ({0})",
@@ -523,13 +527,17 @@
   "confession:blockhelp-brazier-ignite": "Ignite",
   "confession:blockinfo-brazier-fuelSlot": "Burntime: {0} hours",
   "confession:blockinfo_brazier-addfirewood": "Add firewood",
-
+  // arched ceilings
+  "confession:archway-vault-help-title": "How to build a barrel vault",
+  "confession:archway-vault-help-text": "Place finished archways of the same size and shape in a row, directly behind each other and all facing the same direction. The rim stones between two archways disappear, so the row becomes one continuous barrel vault. Only works with shape B archways without glass panes or lintels.",
   // configs
-  "confession:setting-enable-small-archways": "Enable small archways",
+  "game:confession": "Medieval Architecture",
+  "confession:setting-enable-small-archways": "Enable archways",
   "confession:setting-enable-roof": "Enable roofs",
   "confession:setting-enable-windows": "Enable windows",
   "confession:setting-enable-windowsill": "Enable windowsill",
   "confession:setting-enable-trapdoors": "Enable trapdoors",
   "confession:setting-enable-brazier": "Enable braziers",
-  "confession:setting-enable-gate": "Enable gates and drawbridges"
+  "confession:setting-enable-gate": "Enable gates and drawbridges",
+  "confession:setting-enable-vault": "Enable vaulted ceilings"
 }

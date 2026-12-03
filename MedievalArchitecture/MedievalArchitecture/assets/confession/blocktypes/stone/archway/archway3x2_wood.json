@@ -9,7 +9,7 @@
   "lightabsorption": 0,
   "sideopaque": {"all": false},
   "sideao": {"all": true},
-  "sidesolidByType": {"*": {"all": false, "up": true, "west": false, "east": false}},
+  "sidesolid": {"all": true},
   "class": "BlockMultiblockArchway",
   "entityClass": "BlockEntityConstructable",
   "variantgroups": [{"code": "side", "loadFromProperties": "abstract/horizontalorientation"}],
@@ -174,7 +174,7 @@
       // end of stolen code
     }
   },
-  "entityBehaviors": [{"name": "AttributeRenderingLibrary.ShapeTexturesFromAttributes"}],
+  "entityBehaviors": [{"name": "AttributeRenderingLibrary.ShapeTexturesFromAttributes"}, {"name": "ArchwayVault", "properties": {"profile": "arch-b-b"}}],
   "behaviors": [
     {
       "name": "Multiblock",
@@ -224,7 +224,6 @@
         "textures": {
           "fill-*::rock-*": {
             "material": {"base": "confession:block/archway/fill/{fill}"},
-            "stone": {"base": "confession:block/archway/rim/{rock}"},
             "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]},
             "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
             "lintel": {"base": "confession:block/archway/wood/{wood}", "blendedOverlays": [{"base": "game:block/wood/door/overlay-solid", "blendMode": "Overlay"}]}
@@ -237,6 +236,7 @@
   "textures": {
     "material": {"base": "game:block/transparent"},
     "rim": {"base": "game:block/transparent"},
+    "plaster": {"base": "game:block/transparent"},
     "glass-ls": {"base": "game:block/transparent"},
     "glass-us": {"base": "game:block/transparent"},
     "glass-um": {"base": "game:block/transparent"},

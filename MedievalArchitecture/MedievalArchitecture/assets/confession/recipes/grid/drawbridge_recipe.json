@@ -39,7 +39,7 @@
     "output": {"type": "block", "code": "confession:drawbridge-medium-{wood}"}
   },
   {
-    "enabled": false,
+    "enabled": true,
     "ingredientPattern": "HBH,CLC,SSS",
     "ingredients": {
       "B": {

@@ -32,11 +32,13 @@ namespace MedievalArchitecture
             api.RegisterBlockBehaviorClass("BlockBehaviorCancelInteraction", typeof(BlockBehaviorCancelInteraction));
             api.RegisterBlockBehaviorClass("BlockBehaviorArchwayFrame", typeof(BlockBehaviorArchwayFrame));
             api.RegisterBlockBehaviorClass("DoubleTrapDoor", typeof(BlockBehaviorDoubleTrapDoor));
+            api.RegisterBlockBehaviorClass(BlockBehaviorLargeMultiblock.BehaviorName, typeof(BlockBehaviorLargeMultiblock));
             api.RegisterBlockEntityClass("BlockEntityConstructable", typeof(BlockEntityConstructable));
             api.RegisterBlockEntityClass("BlockEntityBrazier", typeof(BlockEntityBrazier));
             api.RegisterBlockEntityClass("GatePart", typeof(BEGatePart));
             api.RegisterBlockEntityBehaviorClass("DoubleTrapDoorBE", typeof(BEBehaviorDoubleTrapDoor));
             api.RegisterBlockEntityBehaviorClass("Gate", typeof(BEBehaviorGate));
+            api.RegisterBlockEntityBehaviorClass(BEBehaviorArchwayVault.BehaviorName, typeof(BEBehaviorArchwayVault));
             LoadConfig(api);
         }
 

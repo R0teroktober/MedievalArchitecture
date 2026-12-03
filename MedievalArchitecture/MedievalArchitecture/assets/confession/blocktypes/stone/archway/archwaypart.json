@@ -1,0 +1,27 @@
+{
+  // Invisible dummy part of large archways (behavior "LargeMultiblock", e.g. the huge archway).
+  // Placed and removed by LargeMultiblock only, never by players. Stores the offset to its root block in its block entity.
+  // Same class as confession:gatepart (BlockGatePart), but a separate code so gates and archways stay independent.
+  // "placedPriorityInteract": false - unlike gate parts, sneaking with an item in hand works as usual.
+  // IMPORTANT: "reinforcable": false - otherwise vanilla adds the reinforcement behavior and reinforcement would land here instead of on the root.
+  // IMPORTANT (savegame compatibility): the code "archwaypart" is stored in worlds. Do not rename.
+  "enabled": true,
+  "code": "archwaypart",
+  "class": "BlockGatePart",
+  "entityClass": "GatePart",
+  "blockmaterial": "Stone",
+  "resistance": 4,
+  "drawtype": "Empty",
+  "renderPass": "OpaqueNoCull",
+  "lightabsorption": 0,
+  "sideopaque": {"all": false},
+  "sidesolid": {"all": false},
+  "sideao": {"all": false},
+  "replaceable": 0,
+  "attributes": {
+    "reinforcable": false,
+    "placedPriorityInteract": false,
+    "handbook": {"exclude": true}
+  },
+  "drops": []
+}

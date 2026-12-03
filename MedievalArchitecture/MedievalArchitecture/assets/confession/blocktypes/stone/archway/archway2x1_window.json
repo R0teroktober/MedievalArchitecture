@@ -65,7 +65,7 @@
       }
     }
   },
-  "entityBehaviors": [{"name": "AttributeRenderingLibrary.ShapeTexturesFromAttributes"}],
+  "entityBehaviors": [{"name": "AttributeRenderingLibrary.ShapeTexturesFromAttributes"}, {"name": "ArchwayVault", "properties": {"profile": "arch-m-b"}}],
   "behaviors": [
     {
       "name": "Multiblock",
@@ -126,6 +126,7 @@
         "textures": {
           "fill-*::rock-*": {
             "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
+            
             "putty": {"base": "game:block/metal/ingot/lead"},
             "frame": {"base": "game:block/wood/debarked/veryaged"},
             "black": {"base": "game:block/black"},
@@ -133,56 +134,67 @@
             "glass-inside": {"base": "game:block/glass/{glass}", "blendedOverlays": [{"base": "game:block/overlay/dust-sparse", "blendMode": "Overlay"}]},
             "material": {"base": "confession:block/archway/fill/{fill}"},
             "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]}
+            
           },
           "style-*::rock-*::originblock-plaster::glass-*": {
-            "plaster": {"base": "game:block/stone/rock/granite1", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
+            "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
+            
             "putty": {"base": "game:block/metal/ingot/lead"},
             "frame": {"base": "game:block/wood/debarked/veryaged"},
             "black": {"base": "game:block/black"},
             "glass-top": {"base": "game:block/glass/{glass}", "blendedOverlays": [{"base": "confession:block/glass/glass2x1-top", "blendMode": "Overlay"}]},
             "glass-inside": {"base": "game:block/glass/{glass}", "blendedOverlays": [{"base": "game:block/overlay/dust-sparse", "blendMode": "Overlay"}]},
             "material": {"base": "game:block/stone/plaster/plain"},
-            "rim": {"base": "game:block/stone/rock/{rock}1", "overlays": ["game:block/overlay/damagedstone1"]}
+            "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]}
+            
           },
           "style-*::rock-*::originblock-rock::glass-*": {
-            "plaster": {"base": "game:block/stone/rock/granite1", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
+            "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
+            
             "putty": {"base": "game:block/metal/ingot/lead"},
             "frame": {"base": "game:block/wood/debarked/veryaged"},
             "black": {"base": "game:block/black"},
             "glass-top": {"base": "game:block/glass/{glass}", "blendedOverlays": [{"base": "confession:block/glass/glass2x1-top", "blendMode": "Overlay"}]},
             "glass-inside": {"base": "game:block/glass/{glass}", "blendedOverlays": [{"base": "game:block/overlay/dust-sparse", "blendMode": "Overlay"}]},
             "material": {"base": "game:block/stone/rock/{rock}1"},
-            "rim": {"base": "game:block/stone/rock/{rock}1", "overlays": ["game:block/overlay/damagedstone1"]}
+            "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]}
+            
           },
           "style-*::rock-*::originblock-cobblestone::glass-*": {
-            "plaster": {"base": "game:block/stone/rock/granite1", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
+            "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
+            
             "putty": {"base": "game:block/metal/ingot/lead"},
             "frame": {"base": "game:block/wood/debarked/veryaged"},
             "black": {"base": "game:block/black"},
             "glass-top": {"base": "game:block/glass/{glass}", "blendedOverlays": [{"base": "confession:block/glass/glass2x1-top", "blendMode": "Overlay"}]},
             "glass-inside": {"base": "game:block/glass/{glass}", "blendedOverlays": [{"base": "game:block/overlay/dust-sparse", "blendMode": "Overlay"}]},
             "material": {"base": "game:block/stone/cobblestone/{rock}1"},
-            "rim": {"base": "game:block/stone/rock/{rock}1", "overlays": ["game:block/overlay/damagedstone1"]}
+            "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]}
+            
           },
           "style-*::rock-*::originblock-brick::glass-*": {
-            "plaster": {"base": "game:block/stone/rock/granite1", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
+            "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
+            
             "putty": {"base": "game:block/metal/ingot/lead"},
             "frame": {"base": "game:block/wood/debarked/veryaged"},
             "black": {"base": "game:block/black"},
             "glass-top": {"base": "game:block/glass/{glass}", "blendedOverlays": [{"base": "confession:block/glass/glass2x1-top", "blendMode": "Overlay"}]},
             "glass-inside": {"base": "game:block/glass/{glass}", "blendedOverlays": [{"base": "game:block/overlay/dust-sparse", "blendMode": "Overlay"}]},
             "material": {"base": "game:block/stone/brick/{rock}1"},
-            "rim": {"base": "game:block/stone/rock/{rock}1", "overlays": ["game:block/overlay/damagedstone1"]}
+            "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]}
+            
           },
           "style-*::rock-*::originblock-*::glass-*": {
-            "plaster": {"base": "game:block/stone/rock/granite1", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
+            "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]},
+            
             "putty": {"base": "game:block/metal/ingot/lead"},
             "frame": {"base": "game:block/wood/debarked/veryaged"},
             "black": {"base": "game:block/black"},
             "glass-top": {"base": "game:block/glass/{glass}", "blendedOverlays": [{"base": "confession:block/glass/glass2x1-top", "blendMode": "Overlay"}]},
             "glass-inside": {"base": "game:block/glass/{glass}", "blendedOverlays": [{"base": "game:block/overlay/dust-sparse", "blendMode": "Overlay"}]},
             "material": {"base": "game:block/clay/daub/{originblock}/normal1"},
-            "rim": {"base": "game:block/stone/rock/{rock}1", "overlays": ["game:block/overlay/damagedstone1"]}
+            "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]}
+            
           }
         },
         "shape": {"style-b": {"base": "confession:block/stone/arch-m-b", "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}}
@@ -192,6 +204,7 @@
   "textures": {
     "material": {"base": "game:block/transparent"},
     "rim": {"base": "game:block/transparent"},
+    "plaster": {"base": "game:block/transparent"},
     "glass-top": {"base": "game:block/transparent"},
     "glass-inside": {"base": "game:block/transparent"},
     "putty": {"base": "game:block/transparent"},

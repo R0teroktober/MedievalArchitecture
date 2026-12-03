@@ -7,7 +7,8 @@ using Vintagestory.GameContent;
 namespace MedievalArchitecture
 {
     /// <summary>
-    /// Invisible dummy part of a gate (confession:gatepart).
+    /// Invisible dummy part of a gate (confession:gatepart) or of a large archway (confession:archwaypart,
+    /// placed by BlockBehaviorLargeMultiblock). Both block codes use this class.
     ///
     /// Works like the vanilla dummy BlockMultiblock (game:multiblock-monolithic-*): everything is forwarded
     /// to the root (controller) block through the same IMultiBlock* interfaces, so the gate code treats
@@ -21,6 +22,8 @@ namespace MedievalArchitecture
     /// As long as the offset is unknown (client: block arrived before its block entity data) or the root is missing,
     /// the part behaves neutral: default selection box, no collision, no interaction.
     /// Orphaned parts (no gate anymore) remove themselves on the server: when loaded and when interacted with.
+    /// Roots without collision/selection boxes per offset (e.g. construction frames) lend their own boxes to every part,
+    /// like the vanilla dummy does.
     ///
     /// IMPORTANT (savegame compatibility): registered as block class "BlockGatePart". Do not rename.
     /// </summary>
@@ -30,8 +33,9 @@ namespace MedievalArchitecture
         {
             base.OnLoaded(api);
 
-            // Same as the gate: while sneaking, ask this part before the held item (plumb and square / padlock redirect)
-            PlacedPriorityInteract = true;
+            // Same as the gate: while sneaking, ask this part before the held item (plumb and square / padlock redirect).
+            // Archway parts switch this off with the attribute "placedPriorityInteract": false.
+            PlacedPriorityInteract = Attributes?["placedPriorityInteract"].AsBool(true) ?? true;
         }
 
         #region Root lookup
@@ -52,9 +56,9 @@ namespace MedievalArchitecture
             rootPos = pos.AddCopy(offsetInv);
             rootBlock = blockAccessor.GetBlock(rootPos);
 
-            // Only gates use gateparts. Anything else at the root position (air, another block, a dummy) means: no valid root.
-            // This also prevents endless recursion if blocks are arranged incorrectly (e.g. broken world).
-            if (rootBlock is not BlockGateBase) return false;
+            // Only gates and large multiblocks use these parts. Anything else at the root position (air, another block, a dummy)
+            // means: no valid root. This also prevents endless recursion if blocks are arranged incorrectly (e.g. broken world).
+            if (!IsValidRoot(rootBlock)) return false;
 
             return true;
         }
@@ -76,7 +80,7 @@ namespace MedievalArchitecture
             if (blockAccessor.GetChunkAtBlockPos(rootPos) == null) return null;
 
             // Its offset points to a gate: it belongs to that gate (ownership is defined by the offset, not the position)
-            return blockAccessor.GetBlock(rootPos) is not BlockGateBase;
+            return !IsValidRoot(blockAccessor.GetBlock(rootPos));
         }
 
         /// <summary>
@@ -92,6 +96,12 @@ namespace MedievalArchitecture
                 world.Logger.Debug("[MedievalArchitecture] Removed orphaned gate part at {0}", pos);
                 world.BlockAccessor.SetBlock(0, pos);
             }
+        }
+
+        /// <summary>Blocks that own parts of this class: gates and blocks with the behavior LargeMultiblock.</summary>
+        public static bool IsValidRoot(Block? rootBlock)
+        {
+            return rootBlock is BlockGateBase || (rootBlock != null && rootBlock.HasBehavior<BlockBehaviorLargeMultiblock>());
         }
 
         private T? GetRootInterface<T>(Block rootBlock, BlockPos rootPos) where T : class
@@ -119,7 +129,7 @@ namespace MedievalArchitecture
             var inf = GetRootInterface<IMultiBlockColSelBoxes>(rootBlock, rootPos);
             if (inf != null) return inf.MBGetSelectionBoxes(blockAccessor, pos, offsetInv);
 
-            return new[] { Cuboidf.Default() };
+            return rootBlock.GetSelectionBoxes(blockAccessor, rootPos);
         }
 
         public override Cuboidf[] GetCollisionBoxes(IBlockAccessor blockAccessor, BlockPos pos)
@@ -132,7 +142,7 @@ namespace MedievalArchitecture
             var inf = GetRootInterface<IMultiBlockColSelBoxes>(rootBlock, rootPos);
             if (inf != null) return inf.MBGetCollisionBoxes(blockAccessor, pos, offsetInv);
 
-            return new[] { Cuboidf.Default() };
+            return rootBlock.GetCollisionBoxes(blockAccessor, rootPos);
         }
 
         public override Cuboidf[] GetParticleCollisionBoxes(IBlockAccessor blockAccessor, BlockPos pos)
@@ -239,6 +249,14 @@ namespace MedievalArchitecture
             return rootBlock.GetSounds(blockAccessor, Shifted(blockSel, offsetInv), stack);
         }
 
+        public override string GetPlacedBlockName(IWorldAccessor world, BlockPos pos)
+        {
+            // Shows the root's name on every part, like the vanilla dummy
+            if (!TryGetRoot(world.BlockAccessor, pos, out BlockPos rootPos, out _, out Block rootBlock)) return base.GetPlacedBlockName(world, pos);
+
+            return rootBlock.GetPlacedBlockName(world, rootPos);
+        }
+
         public override string GetPlacedBlockInfo(IWorldAccessor world, BlockPos pos, IPlayer forPlayer)
         {
             // Shows the root's info on every part (e.g. "Reinforced by ...")
@@ -251,7 +269,11 @@ namespace MedievalArchitecture
 
         #region Rooms and liquids
 
-        // Rooms (heat retention) and water (liquid barrier) are decided by the root, depending on the gate's state at this position.
+        // Rooms (heat retention) and water (liquid barrier) are decided by the root.
+        // - Gates implement IMultiBlockBlockProperties and decide per position, depending on the gate's state.
+        // - Other roots (large archways) are asked directly, like the vanilla dummy does: every part counts with the
+        //   root's own solid sides (JSON "sidesolid"). So a large archway with glass or lintel closes a room
+        //   on all its positions, exactly like the smaller archways with vanilla dummies.
         // Without a root this part is air (like its JSON: no solid sides).
 
         public override int GetRetention(BlockPos pos, BlockFacing facing, EnumRetentionType type)
@@ -262,7 +284,10 @@ namespace MedievalArchitecture
             }
 
             var inf = GetRootInterface<IMultiBlockBlockProperties>(rootBlock, rootPos);
-            return inf?.MBGetRetention(pos, facing, type, offsetInv) ?? base.GetRetention(pos, facing, type);
+            if (inf != null) return inf.MBGetRetention(pos, facing, type, offsetInv);
+
+            // Asked at the root position, so behaviors and block entities of the root answer for the root (not for this part)
+            return rootBlock.GetRetention(rootPos, facing, type);
         }
 
         public override float GetLiquidBarrierHeightOnSide(BlockFacing face, BlockPos pos)
@@ -273,7 +298,9 @@ namespace MedievalArchitecture
             }
 
             var inf = GetRootInterface<IMultiBlockBlockProperties>(rootBlock, rootPos);
-            return inf?.MBGetLiquidBarrierHeightOnSide(face, pos, offsetInv) ?? base.GetLiquidBarrierHeightOnSide(face, pos);
+            if (inf != null) return inf.MBGetLiquidBarrierHeightOnSide(face, pos, offsetInv);
+
+            return rootBlock.GetLiquidBarrierHeightOnSide(face, rootPos);
         }
 
         #endregion

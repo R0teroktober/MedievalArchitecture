@@ -21,9 +21,11 @@
         {"title": "confession:archway-build-help-title", "text": "confession:archway-build-help-text"},
         {"title": "confession:archway-addglass-help-title", "text": "confession:archway-addglass-help-text"},
         {"title": "confession:archway-addwood-help-title", "text": "confession:archway-addwood-help-text"},
-        {"title": "confession:archway-addgate-help-title", "text": "confession:archway-addgate-help-text"}
+        {"title": "confession:archway-addgate-help-title", "text": "confession:archway-addgate-help-text"},
+        {"title": "confession:archway-vault-help-title", "text": "confession:archway-vault-help-text"}
       ]
     },
+    "vaultsEnabled": false,
     // Code from Dana, Heraldy Core - heraldryworkbench.json
     "valuesByMultiblockOffset": {
       "collisionSelectionBoxesByType": {
@@ -151,7 +153,7 @@
       // end of stolen code
     }
   },
-  "entityBehaviors": [{"name": "AttributeRenderingLibrary.ShapeTexturesFromAttributes"}],
+  "entityBehaviors": [{"name": "AttributeRenderingLibrary.ShapeTexturesFromAttributes"}, {"name": "ArchwayVault", "properties": {"profile": "arch-b-b", "canHideRim": true}}],
   "behaviors": [
     {
       "name": "Multiblock",
@@ -209,48 +211,52 @@
         "textures": {
           "fill-*::rock-*": {
             "material": {"base": "confession:block/archway/fill/{fill}"},
-            "stone": {"base": "confession:block/archway/rim/{rock}"},
             "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]},
             "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
+    
           },
           "style-*::rock-*::originblock-plaster": {
             "material": {"base": "game:block/stone/plaster/plain"},
-            "stone": {"base": "game:block/stone/{rock}3"},
-            "rim": {"base": "game:block/stone/rock/{rock}1", "overlays": ["game:block/overlay/damagedstone1"]},
-            "plaster": {"base": "game:block/stone/rock/{rock}1", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
+            "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]},
+            "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
           },
           "style-*::rock-*::originblock-rock": {
             "material": {"base": "game:block/stone/rock/{rock}1"},
-            "stone": {"base": "game:block/stone/{rock}3"},
-            "rim": {"base": "game:block/stone/rock/{rock}1", "overlays": ["game:block/overlay/damagedstone1"]},
-            "plaster": {"base": "game:block/stone/rock/{rock}1", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
+            "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]},
+            "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
+    
           },
           "style-*::rock-*::originblock-cobblestone": {
             "material": {"base": "game:block/stone/cobblestone/{rock}1"},
-            "stone": {"base": "game:block/stone/{rock}3"},
-            "rim": {"base": "game:block/stone/rock/{rock}1", "overlays": ["game:block/overlay/damagedstone1"]},
-            "plaster": {"base": "game:block/stone/rock/{rock}1", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
+            "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]},
+            "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
+    
           },
           "style-*::rock-*::originblock-brick": {
             "material": {"base": "game:block/stone/brick/{rock}1"},
-            "stone": {"base": "game:block/stone/{rock}3"},
-            "rim": {"base": "game:block/stone/rock/{rock}1", "overlays": ["game:block/overlay/damagedstone1"]},
-            "plaster": {"base": "game:block/stone/rock/{rock}1", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
+            "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]},
+            "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
+    
           },
           "style-*::rock-*::originblock-*": {
             "material": {"base": "game:block/clay/daub/{originblock}/normal1"},
-            "stone": {"base": "game:block/stone/{rock}3"},
-            "rim": {"base": "game:block/stone/rock/{rock}1", "overlays": ["game:block/overlay/damagedstone1"]},
-            "plaster": {"base": "game:block/stone/rock/{rock}1", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
+            "rim": {"base": "confession:block/archway/rim/{rock}", "overlays": ["game:block/overlay/damagedstone1"]},
+            "plaster": {"base": "confession:block/archway/rim/{rock}", "blendedOverlays": [{"base": "game:block/clay/fireclay", "blendMode": "Lighten"}]}
+    
           }
         },
-        "shape": {"style-b": {"base": "confession:block/stone/arch-b-b", "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}}
+        "shape": {"style-b": {"base": "confession:block/stone/arch-b-b", "rotateYByType": {"*-north": 0, "*-east": 270, "*-south": 180, "*-west": 90}}},
+        "shapeIgnoreElementsCombine": {
+          "@rimhidden-(front|both)": ["OriginMortarSouth", "OriginRimStonesS1", "OriginRimStonesS2", "CenterStoneS"],
+          "@rimhidden-(back|both)": ["OriginMortarNorth", "OriginRimStonesN1", "OriginRimStonesN2", "CenterStoneN"]
+        }
       }
     }
   ],
   "textures": {
     "material": {"base": "game:block/transparent"},
     "rim": {"base": "game:block/transparent"},
+    "plaster": {"base": "game:block/transparent"},
     "glass-ls": {"base": "game:block/transparent"},
     "glass-us": {"base": "game:block/transparent"},
     "glass-um": {"base": "game:block/transparent"},
