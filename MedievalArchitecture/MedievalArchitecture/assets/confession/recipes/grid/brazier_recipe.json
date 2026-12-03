@@ -1,5 +1,6 @@
 [
     {
+        "enabled": true,
         "ingredientPattern": "_B_,BPB,_B_",
         "ingredients": {
             "B": {
@@ -27,6 +28,7 @@
 
     },
     {
+        "enabled": true,
         "ingredientPattern": "B,C",
         "ingredients": {
             "B": {
@@ -63,6 +65,7 @@
 
     },
     {
+        "enabled": true,
         "ingredientPattern": "B,C",
         "ingredients": {
             "B": {

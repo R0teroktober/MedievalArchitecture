@@ -5,7 +5,8 @@
     "float": {},
     "boolean": {
       "confession:blocktypes/stone/archway/archway_small.json": {
-        "enabled": "ENABLE_SMALL_ARCHWAY"
+        "enabled": "ENABLE_SMALL_ARCHWAY",
+        "attributes/vaultsEnabled": "ENABLE_VAULT"
       },
       "confession:blocktypes/stone/archway/archway_small_window.json": {
         "enabled": "ENABLE_SMALL_ARCHWAY"
@@ -26,7 +27,8 @@
         "enabled": "ENABLE_SMALL_ARCHWAY"
       },
       "confession:blocktypes/stone/archway/archway2x1.json": {
-        "enabled": "ENABLE_SMALL_ARCHWAY"
+        "enabled": "ENABLE_SMALL_ARCHWAY",
+        "attributes/vaultsEnabled": "ENABLE_VAULT"
       },
       "confession:blocktypes/stone/archway/archway2x1_window.json": {
         "enabled": "ENABLE_SMALL_ARCHWAY"
@@ -58,8 +60,12 @@
       "confession:blocktypes/wood/archway/construction_big3x3.json": {
         "enabled": "ENABLE_SMALL_ARCHWAY"
       },
-      "confession:blocktypes/stone/archway/archway3x2.json": {
+      "confession:blocktypes/wood/archway/construction_huge4x2.json": {
         "enabled": "ENABLE_SMALL_ARCHWAY"
+      },
+      "confession:blocktypes/stone/archway/archway3x2.json": {
+        "enabled": "ENABLE_SMALL_ARCHWAY",
+        "attributes/vaultsEnabled": "ENABLE_VAULT"
       },
       "confession:blocktypes/stone/archway/archway3x2_window.json": {
         "enabled": "ENABLE_SMALL_ARCHWAY"
@@ -71,6 +77,16 @@
         "enabled": "ENABLE_SMALL_ARCHWAY"
       },
       "confession:blocktypes/stone/archway/archway3x3_window.json": {
+        "enabled": "ENABLE_SMALL_ARCHWAY"
+      },
+      "confession:blocktypes/stone/archway/archway4x2.json": {
+        "enabled": "ENABLE_SMALL_ARCHWAY",
+        "attributes/vaultsEnabled": "ENABLE_VAULT"
+      },
+      "confession:blocktypes/stone/archway/archway4x2_window.json": {
+        "enabled": "ENABLE_SMALL_ARCHWAY"
+      },
+      "confession:blocktypes/stone/archway/archway4x2_wood.json": {
         "enabled": "ENABLE_SMALL_ARCHWAY"
       },
       "confession:blocktypes/wood/roof/roof.json": {
@@ -172,6 +188,13 @@
         "ingui": "confession:setting-enable-gate",
         "weight": 2.7,
         "comment": "Enable gates, drawbridges and portcullis",
+        "default": true
+      },
+      "ENABLE_VAULT": {
+        "name": "enable-vault",
+        "ingui": "confession:setting-enable-vault",
+        "weight": 2.8,
+        "comment": "Enable vaulted ceilings. This setting needs archways enabled",
         "default": true
       }
     },
